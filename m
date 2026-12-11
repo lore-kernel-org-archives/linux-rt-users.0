@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797024631;
-	b=zDAkDKamlUpITaFT9QZFSrL1nRSmFCPvGKSrlG5B00DpNywNiyZLuCfjHL3E284iGZgt
-	 Zutz24tj92iGdHgrv7fcBMRJzxU4iaOUM3CGFWoU1iYiUSiSyF2x29WqCfvRm5IYSNvlw
-	 diu9p6PtIL+S4FUrZLaDwykmkIGO5+FX1C87sGjlXGPLQf3hL0C8VN1oyEspOMgiERAPe
-	 EoCZqKDg/hdgOI/unE4fyHanEbJnMXdRH/jnOgMFghbA28p6mSngcRlW4G/NFYfw2K8t6
-	 +drVJXivYoKYGdgAPQyKdfGWXKLCF/UvQEIHQ1iSAaalBTW7k8EY1GFd3WSgVUX4kpQ==
+	t=1797024632;
+	b=sOJ+qtzOtVveYdvZuHCJ3jRvkjnaoz5sThv89taSbOtFhTHhhH2AFE4ZFzm+vZURDX0d
+	 nAQ7MuAVH4ZSIQJO2+9keQ9E9GsNkgsxtoFd5ZZ4MbxZ1uH4AZoyzC275ijUROyDgZi/8
+	 kjamr4mS6gXbUbrR/xddjGC/Dwd8OTg4FAX3TYxUDqeMKpZ6IZaXfr0LPEMDirTMRFhEb
+	 eIZe+xH39b75dnOa+nFDyoVE4ocDwTQkG08QY2cN6aewS1v3scPmCRtZ4Mj6ltYskOkd+
+	 wGIx31kFEZIGxDgz812RxSannJdTAMUf59/ItYMMeyi/qj0w+7hJNxlxWckHvUff3SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024631;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024632;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=n/Q+cKdHLZUljQzjUkTziAUtw31g1F0pI1sU+z7LrJU=;
-	b=tUJIiDckVsK8401ovLx8vgSqy5mwaMe0I/PepqLCFQjL39nVJL9KF4UCa7aYwXRybVgO
-	 IDoFsY53reTOIzqH28JofFhPGIfpz1gbP9AX7dC7hvT9mHx1qk9qLNayEAbvU4qxS4iv8
-	 plVg+23w8QE7qFtr+1bP1bt3jRFLB2305tqM3aaTuq4+qxryWubMJ0I0v8Am1mJSCHcCi
-	 3h0JUpRcdkitbVi1Ox/ghufUBloVexQsJiKx16beIFwwyCBwwyl3oRsDm8We8W+Ggny+V
-	 5UXOwIwzcY5AzdNqHaHXOQ/vXKOJnwqdqnUeleMIlhFeYf7t9PAw4MzVy0IrseKnJHQ==
+	bh=6kRmRdr2I3mu8oGt1ldKlqe9cjYns5ofTSuACV7OPLs=;
+	b=u5nlXTcVdoWIDMBrztII2TgwXg2HP6AUw+jXAk/1okYm/y2WBWDKEa94XwMXqSaxTOMA
+	 XMAfbZTxWWh/nu3ce2bRtIOnVnSjk1ksRxm7SOLLI9Os+ux+PkH1toQlKl7u6CmPSixn0
+	 irF9dnsVHJudWD5jOOEVvdo0G5K+QSZfFB/2ShFqdvufAZdI0Xg7asETHjET/B778NemR
+	 +WcTslrStn+312T9metzjl9Skr74Dqp3rUHet34YBN83MOD86mPXgO2c0dcawfUvHIBKC
+	 t3YYRsYALt7WrGuvLTFVO0+BXA0yuIxqKV3fDCvsihr99MBIy0hOEANuD0uibM8+FEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ODnOVRHP;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GyDsWOwq;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EDD7606A334
-	for <linux-rt-users@vger.kernel.org>; Fri, 11 Dec 2026 21:30:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EDD7606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F131606A32F
+	for <linux-rt-users@vger.kernel.org>; Fri, 11 Dec 2026 21:30:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F131606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ODnOVRHP
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GyDsWOwq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797024631;
+	s=mimecast20190719; t=1797024632;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=n/Q+cKdHLZUljQzjUkTziAUtw31g1F0pI1sU+z7LrJU=;
-	b=ODnOVRHPN/h811ykXNzpjKfk/L9cXq0sekoRDyBRLLMCZ9S2kWctYPPcTBlyTdT1eatvbv
-	05ZkdE29hIr9PoKqOw9nGjoQ81BZNELNeo0qAaSMrpUCx1ZINOLDmSTokq5/Pb6TfIt5Je
-	VbUAZqxXkwRs9Fs2f6JjGZz10JxuriQ=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+	bh=6kRmRdr2I3mu8oGt1ldKlqe9cjYns5ofTSuACV7OPLs=;
+	b=GyDsWOwqrsoMzazBNDVH0gpOw7vlB23y8wdugaj6Yt6A+Lg4dBZqG5gqBzs49ZJJ2xBYiK
+	W4kqVf4pyB07ygrQ73ln5BQYfB6glaGsdIM6mpIxcdPgNfHKRV2DRRsEBh7hgxTR72bWhV
+	qzphkfpufGvGoLaJ3nX0FSc8wCC/7/Q=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-543-QUu5X4SfMYaiUWU9ZSCmrw-1; Fri,
- 11 Dec 2026 21:30:27 +0000
-X-MC-Unique: QUu5X4SfMYaiUWU9ZSCmrw-1
-X-Mimecast-MFC-AGG-ID: QUu5X4SfMYaiUWU9ZSCmrw_1797024627
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-21-UexSnnKyN9WDFKevWBxN9g-1; Fri,
+ 11 Dec 2026 21:30:29 +0000
+X-MC-Unique: UexSnnKyN9WDFKevWBxN9g-1
+X-Mimecast-MFC-AGG-ID: UexSnnKyN9WDFKevWBxN9g_1797024628
 Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 20A3819560B1
-	for <linux-rt-users@vger.kernel.org>; Fri, 11 Dec 2026 21:30:27 +0000 (UTC)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 52BC8195608F
+	for <linux-rt-users@vger.kernel.org>; Fri, 11 Dec 2026 21:30:28 +0000 (UTC)
 Received: from dev-workstation (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 3CAC3421;
-	Fri, 11 Dec 2026 21:30:26 +0000 (UTC)
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 6EE93421;
+	Fri, 11 Dec 2026 21:30:27 +0000 (UTC)
 From: Chris White <chwhite@redhat.com>
 To: jkacur@redhat.com
 Cc: linux-rt-users@vger.kernel.org,
 	Chris White <chwhite@redhat.com>
-Subject: [PATCH v2 1/4] tuna: Check cpuset partition state on isolation and propagate errors
-Date: Fri, 11 Dec 2026 13:30:20 -0800
-Message-ID: <20261211213023.6516-2-chwhite@redhat.com>
+Subject: [PATCH v2 2/4] tuna: Verify cpuset controller is enabled in parent cgroup
+Date: Fri, 11 Dec 2026 13:30:21 -0800
+Message-ID: <20261211213023.6516-3-chwhite@redhat.com>
 In-Reply-To: <20261211213023.6516-1-chwhite@redhat.com>
 References: <20261113234620.1608227-1-chwhite@redhat.com>
  <20261211213023.6516-1-chwhite@redhat.com>
@@ -82,228 +82,188 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-When setting a cpuset partition to 'isolated', the kernel accepts the
-write to cpuset.cpus.partition even if the partition cannot be activated
-(e.g. if a sibling cpuset has overlapping CPUs), but changes the
-contents to 'isolated invalid (...)'.
+When creating a child cpuset, _enable_controllers() attempts to enable
+the cpuset controller in the parent's cgroup.subtree_control by writing
+'+cpuset'. Any OSError or PermissionError was previously caught and
+ignored. If the write failed, subsequent operations on cpuset.cpus or
+cpuset.cpus.partition in the child fail unexpectedly.
 
-Currently write_cpu_exclusive() silently ignores missing files or write
-errors and does not inspect the readback, giving callers the false
-impression that partition isolation succeeded.
-
-Check cpuset.cpus.partition after writing 'isolated', and raise OSError
-if the file is missing or if the readback does not match 'isolated'
-(retaining the full kernel error string in the exception message).
-Setting 'member' remains best-effort.
+Verify that 'cpuset' is actually present in the parent's
+cgroup.subtree_control after the write, and raise an OSError if not.
+In create_cpuset(), clean up the newly created directory if controller
+activation fails.
 
 Tested on two cgroup v2 machines by running repeated isolate/destroy
-cycles, including a 40-round soak, reading the partition state back
-after each 'tuna isolate'.
-
-The invalid-partition case is covered by a root-only test that builds
-an overlapping sibling cpuset and requires the isolation to raise.
+cycles, including a 40-round soak, each of which creates the isolated
+cpuset through this code path.
 
 Assisted-by: Apogee:claude-opus-5-5
 Assisted-by: Apogee:glm-5.3
 Signed-off-by: Chris White <chwhite@redhat.com>
 ---
- tests/test_cpuset_errors.py | 130 ++++++++++++++++++++++++++++++++++++
- tuna/cpuset.py              |  36 +++++++---
- 2 files changed, 156 insertions(+), 10 deletions(-)
- create mode 100644 tests/test_cpuset_errors.py
+ tests/test_cpuset_errors.py | 89 +++++++++++++++++++++++++++++++++++++
+ tuna/cpuset.py              | 33 +++++++++++---
+ 2 files changed, 117 insertions(+), 5 deletions(-)
 
 diff --git a/tests/test_cpuset_errors.py b/tests/test_cpuset_errors.py
-new file mode 100644
-index 0000000..78a51a5
---- /dev/null
+index 78a51a5..8636bdc 100644
+--- a/tests/test_cpuset_errors.py
 +++ b/tests/test_cpuset_errors.py
-@@ -0,0 +1,130 @@
-+#!/usr/bin/python3
-+# -*- coding: utf-8 -*-
-+# SPDX-License-Identifier: GPL-2.0-only
-+"""
-+Error reporting tests for tuna.cpuset that do not need root.
-+
-+The cgroup files are emulated with regular files in a temporary directory,
-+so these run anywhere.
-+"""
-+
-+import builtins
-+import errno
-+import os
-+import sys
-+import tempfile
-+import unittest
-+from pathlib import Path
-+from unittest import mock
-+
-+if Path(__file__).parent.name == 'tests':
-+    sys.path.insert(0, str(Path(__file__).parent.parent))
-+
-+from tuna import cpuset
-+
-+
-+def fake_cpuset(path):
-+    cs = cpuset.Cpuset.__new__(cpuset.Cpuset)
-+    cs.cpuset_name = os.path.basename(path)
-+    cs._cpuset_path = path
-+    cs.auto_destroy = False
-+    return cs
-+
-+
-+class TestWriteCpuExclusive(unittest.TestCase):
-+    """write_cpu_exclusive() must not report success for a failed partition"""
+@@ -91,6 +91,95 @@ class TestWriteCpuExclusive(unittest.TestCase):
+         fake_cpuset(self.path).unset_cpu_exclusive()
+ 
+ 
++class TestEnableControllers(unittest.TestCase):
++    """_enable_controllers() must fail if cpuset stays disabled in the parent"""
 +
 +    def setUp(self):
 +        self.tmp = tempfile.TemporaryDirectory()
-+        self.path = self.tmp.name
-+        self.partition = os.path.join(self.path, 'cpuset.cpus.partition')
++        self.subtree = os.path.join(self.tmp.name, 'cgroup.subtree_control')
++        self.cs = fake_cpuset(os.path.join(self.tmp.name, 'child'))
 +
 +    def tearDown(self):
 +        self.tmp.cleanup()
 +
-+    def kernel_reports(self, state):
-+        """Make reads of cpuset.cpus.partition return STATE, as the kernel would"""
++    def test_already_enabled(self):
++        Path(self.subtree).write_text('cpu cpuset memory\n')
++        self.cs._enable_controllers()
++
++    def test_enabled_by_write(self):
++        Path(self.subtree).write_text('cpu memory\n')
 +        real_open = builtins.open
 +
 +        def fake_open(file, mode='r', *args, **kwargs):
-+            if file == self.partition and 'r' in mode:
-+                return mock.mock_open(read_data=state + '\n')()
++            if file == self.subtree and 'w' in mode:
++                # The kernel turns '+cpuset' into an enabled controller
++                handle = mock.mock_open()()
++                handle.write.side_effect = lambda s: Path(self.subtree).write_text(
++                    'cpu cpuset memory\n')
++                return handle
 +            return real_open(file, mode, *args, **kwargs)
-+        return mock.patch('builtins.open', side_effect=fake_open)
++        with mock.patch('builtins.open', side_effect=fake_open):
++            self.cs._enable_controllers()
++        self.assertIn('cpuset', Path(self.subtree).read_text().split())
 +
-+    def test_isolated_ok(self):
-+        Path(self.partition).write_text('member\n')
-+        fake_cpuset(self.path).write_cpu_exclusive(True)
-+        self.assertEqual(Path(self.partition).read_text(), 'isolated')
++    def test_write_rejected_raises(self):
++        Path(self.subtree).write_text('cpu memory\n')
++        real_open = builtins.open
 +
-+    def test_isolated_missing_file_raises(self):
-+        with self.assertRaises(OSError) as ctx:
-+            fake_cpuset(self.path).write_cpu_exclusive(True)
-+        self.assertEqual(ctx.exception.errno, errno.ENOTSUP)
-+
-+    def test_isolated_invalid_raises_with_reason(self):
-+        Path(self.partition).write_text('member\n')
-+        reason = 'isolated invalid (Cpu list in cpuset.cpus not exclusive)'
-+        with self.kernel_reports(reason):
++        def fake_open(file, mode='r', *args, **kwargs):
++            if file == self.subtree and 'w' in mode:
++                raise OSError(errno.EBUSY, 'Device or resource busy', file)
++            return real_open(file, mode, *args, **kwargs)
++        with mock.patch('builtins.open', side_effect=fake_open):
 +            with self.assertRaises(OSError) as ctx:
-+                fake_cpuset(self.path).write_cpu_exclusive(True)
-+        self.assertIn(reason, str(ctx.exception))
++                self.cs._enable_controllers()
++        self.assertEqual(ctx.exception.errno, errno.EBUSY)
++        self.assertIn('cpuset controller', str(ctx.exception))
 +
-+    def test_isolated_member_readback_raises(self):
-+        Path(self.partition).write_text('member\n')
-+        with self.kernel_reports('member'):
-+            with self.assertRaises(OSError):
-+                fake_cpuset(self.path).set_cpu_exclusive()
-+
-+    def test_isolated_write_error_propagates(self):
-+        os.mkdir(self.partition)  # open(..., 'w') fails with EISDIR
-+        with self.assertRaises(OSError) as ctx:
-+            fake_cpuset(self.path).write_cpu_exclusive(True)
-+        self.assertEqual(ctx.exception.errno, errno.EISDIR)
-+
-+    def test_member_missing_file_tolerated(self):
-+        fake_cpuset(self.path).write_cpu_exclusive(False)
-+        self.assertFalse(os.path.exists(self.partition))
-+
-+    def test_member_write_error_tolerated(self):
-+        os.mkdir(self.partition)
-+        fake_cpuset(self.path).unset_cpu_exclusive()
++    def test_missing_subtree_control_raises(self):
++        with self.assertRaises(OSError):
++            self.cs._enable_controllers()
 +
 +
-+@unittest.skipUnless(sys.platform.startswith('linux') and os.geteuid() == 0,
-+                     "Requires root permissions")
-+@unittest.skipUnless(cpuset.CpusetsInit().supported, "Requires cgroup v2 support")
-+class TestInvalidPartition(unittest.TestCase):
-+    """The kernel accepts the write but reports 'isolated invalid (...)'"""
++class TestCreateCpusetCleanup(unittest.TestCase):
++    """A failed controller activation must not leave an empty cgroup behind"""
 +
 +    def setUp(self):
-+        self.created = []
++        self.tmp = tempfile.TemporaryDirectory()
++        self.path = os.path.join(self.tmp.name, 'child')
 +
 +    def tearDown(self):
-+        for cs in reversed(self.created):
-+            try:
-+                cs.unset_cpu_exclusive()
-+                cs.destroy()
-+            except OSError:
-+                pass
++        self.tmp.cleanup()
 +
-+    def make(self, name, cpu):
-+        cs = cpuset.Cpuset(name)
-+        self.created.append(cs)
-+        cs.write_memnode(cpuset.get_numa_nodes_for_cpus([cpu]))
-+        cs.assign_cpus(str(cpu))
++    def new_cpuset(self):
++        cs = cpuset.Cpuset.__new__(cpuset.Cpuset)
++        cs.cpuset_name = None
++        cs._cpuset_path = None
++        cs.auto_destroy = False
 +        return cs
 +
-+    def test_overlapping_sibling_raises(self):
-+        """A sibling whose cpuset.cpus overlap makes the partition invalid"""
-+        cpu = max(os.sched_getaffinity(0))
-+        self.make('test_overlap_sibling', cpu)
-+        iso = self.make('test_overlap_iso', cpu)
-+        with self.assertRaises(OSError) as ctx:
-+            iso.set_cpu_exclusive()
-+        self.assertIn('invalid', str(ctx.exception))
-+        self.assertTrue(iso.get_partition_type().startswith('isolated invalid'))
++    def test_directory_is_removed_when_controllers_fail(self):
++        cs = self.new_cpuset()
++        with mock.patch.object(cpuset.Cpuset, 'mpath', self.tmp.name), \
++             mock.patch.object(cpuset.Cpuset, '_enable_controllers',
++                               side_effect=OSError(errno.EINVAL,
++                                                   'cannot enable cpuset')):
++            with self.assertRaises(OSError):
++                cs.create_cpuset('child')
++        self.assertFalse(os.path.exists(self.path))
++
++    def test_error_from_controllers_is_the_one_raised(self):
++        cs = self.new_cpuset()
++        with mock.patch.object(cpuset.Cpuset, 'mpath', self.tmp.name), \
++             mock.patch.object(cpuset.Cpuset, '_enable_controllers',
++                               side_effect=OSError(errno.EINVAL,
++                                                   'cannot enable cpuset')):
++            with self.assertRaises(OSError) as ctx:
++                cs.create_cpuset('child')
++        self.assertEqual(ctx.exception.errno, errno.EINVAL)
++        self.assertIn('cannot enable cpuset', str(ctx.exception))
 +
 +
-+if __name__ == '__main__':
-+    unittest.main()
+ @unittest.skipUnless(sys.platform.startswith('linux') and os.geteuid() == 0,
+                      "Requires root permissions")
+ @unittest.skipUnless(cpuset.CpusetsInit().supported, "Requires cgroup v2 support")
 diff --git a/tuna/cpuset.py b/tuna/cpuset.py
-index 3f9b053..833c292 100644
+index 833c292..23450ff 100644
 --- a/tuna/cpuset.py
 +++ b/tuna/cpuset.py
-@@ -188,11 +188,14 @@ class Cpuset:
+@@ -86,16 +86,27 @@ class Cpuset:
+         os.mkdir(path)
+         self._cpuset_path = path
+         # Enable cpuset controller in parent if needed
+-        self._enable_controllers()
++        try:
++            self._enable_controllers()
++        except OSError:
++            os.rmdir(path)
++            raise
  
-         Args:
-             cpu_exclusive: True/1/'1' for 'isolated', False/0/'0' for 'member'
+     def _enable_controllers(self):
+-        """ Enable cpuset controller in parent cgroup """
++        """
++        Enable cpuset controller in parent cgroup
 +
 +        Raises:
-+            OSError: when isolating and the kernel has no partition support,
-+                     rejects the write, or reports the partition as invalid
-+                     (e.g. "isolated invalid (Cpu list in cpuset.cpus not
-+                     exclusive)"). Setting 'member' stays best-effort.
-         """
-         path = os.path.join(self._cpuset_path, "cpuset.cpus.partition")
--        if not os.path.exists(path):
--            # cpuset.cpus.partition may not exist in all kernels
--            return
++            OSError: if the cpuset controller is still not enabled in the
++                     parent's cgroup.subtree_control afterwards.
++        """
+         # Get parent path
+         parent_path = os.path.dirname(self._cpuset_path)
+         if parent_path == '/sys/fs':
+             parent_path = '/sys/fs/cgroup'
  
-         # Convert to boolean: handles bool, int, or string input
-         if isinstance(cpu_exclusive, str):
-@@ -200,13 +203,26 @@ class Cpuset:
-         else:
-             is_exclusive = bool(cpu_exclusive)
- 
--        partition_type = 'isolated' if is_exclusive else 'member'
--        try:
--            with open(path, 'w', encoding='utf-8') as f:
--                f.write(partition_type)
--        except OSError:
--            # Partition may not be supported or may fail
+         subtree_control = os.path.join(parent_path, 'cgroup.subtree_control')
++        error = None
+         try:
+             # Read current controllers
+             with open(subtree_control, 'r', encoding='utf-8') as f:
+@@ -106,9 +117,21 @@ class Cpuset:
+             if 'cpuset' not in current.split():
+                 with open(subtree_control, 'w', encoding='utf-8') as f:
+                     f.write('+cpuset')
+-        except (OSError, PermissionError):
+-            # May fail if already enabled or no permissions
 -            pass
-+        if not is_exclusive:
-+            if not os.path.exists(path):
-+                return
-+            try:
-+                with open(path, 'w', encoding='utf-8') as f:
-+                    f.write('member')
-+            except OSError:
-+                pass
-+            return
++        except OSError as err:
++            # The write may race with another writer; re-check below
++            error = err
 +
-+        if not os.path.exists(path):
-+            raise OSError(errno.ENOTSUP,
-+                          "kernel does not support cpuset partitions", path)
-+        with open(path, 'w', encoding='utf-8') as f:
-+            f.write('isolated')
-+        with open(path, 'r', encoding='utf-8') as f:
-+            state = f.read().strip()
-+        if state != 'isolated':
-+            raise OSError(errno.EINVAL,
-+                          f"cpuset partition not isolated: {state}", path)
++        try:
++            with open(subtree_control, 'r', encoding='utf-8') as f:
++                enabled = 'cpuset' in f.read().split()
++        except OSError as err:
++            error = err
++            enabled = False
++        if not enabled:
++            reason = f": {error.strerror}" if error and error.strerror else ""
++            raise OSError(error.errno if error else errno.EINVAL,
++                          f"cannot enable cpuset controller in {parent_path}{reason}",
++                          subtree_control)
  
-     def set_cpu_exclusive(self):
-         """ Turn cpu_exclusive on (set partition to isolated) """
+     def assign_cpus(self, cpu_str):
+         """
 -- 
 2.52.0
 
