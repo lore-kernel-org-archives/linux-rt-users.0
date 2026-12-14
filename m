@@ -1,58 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.12.199.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797185213;
-	b=mMuWtzlXgpmIY0YuXVQxTI2zv8cD9QUSEB7xCJPROaxAS9LOSH6ueDNNwJcoP1MyZDv0
-	 lIDamEK1fmlj+6rz/jHAhIzabZitLuPZxt+BSrvzV2O0qprR8Z30b4IihNDI3Esp9GApl
-	 FY23SIL25CqiuY4p5edcVvd1KsIOYXOBUZcNLmzC7s3KbQqPMUYbSt1c7fHITBVljkqjN
-	 ehJ7MgQ9Sr+FLBLcbG8OCoaDvIoNvkhbpvTWHdIHlpKPzvGN7sL1C1GsqBirU4mEsLazo
-	 wqEoNkfeUN6rnHRY+1ydshgZL2KgPbiRVjyCMRDkl+Po3YmLaGOOqb8osHWXvz+vHHw==
+	t=1797271760;
+	b=RlXcW+fgPWb4TH6hj7xe+j5BoSVtYATdIIL3zrRfVTxo+LI2bZ91Ew6ZAWrkuQ2tyt4M
+	 HxKHhILSzzyMWoI5apU8qTpHOTyejho1C+w3Utxb7VrPmgdCtc9aI51m79CT7LRR3Mswj
+	 BPmOCrXMjgT/Myge0vTQjFFL8T6xy+tR9yVwuVKfxOPSj894DCIizICWIJ5mzx2XnPGtJ
+	 D9nv4iuDvNGs2k0DGsmU41gunjXdUPQx1U5LAf3ik8zt5J/PgcCBRrLudiVeSMh1SUY2u
+	 IyMZw+p/KGzHnq/RGs96Vy3wSHgCJLIyS66lYp74zkQeI9ZT5n8VSVDKlbKJJxI3Tpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797185213;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Date:From:To:Subject:
-	 Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=EBz3NFV58wzZPpuTlnuVMt4TeB3hhup9CIwd2C8t7DI=;
-	b=oCG/OrJIPsbsCIsL1So5+8LqImc9TQXd8edOh8pb3i2vvjwioEBzZLFp/dPQQ7CiZESb
-	 c/dfSa3qMWHBg4W002AZxi6n4kGY79Vng5rq6U18FDkWhpz2VM5B2rO23oyaMEroIYY4y
-	 v9g/wjh9Z+xb1sS6a9ommbMJzUM20LFwbXlA1Po6T1sTQGPDZlbb10G4G3g/nCYBq9Nb6
-	 sd2yLZfK24nqeX59YLcSMwznkeS/d5TGFGWKi/dXZNMhFQdhdV2Y+1gkZpOtbIUy1r/O4
-	 /HSiMIrHv3jnlSLBvunIt0mM28irXVhWaQjgNhKsuLo+jZzlJmOi9BpaSxqqTKkorWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271760;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Subject:
+	 Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 X-Scanned-By;
+	bh=Q+xaXgSjKFYh8dWXvXqsfKzPdVmiXME6spVoHn+Pk0Q=;
+	b=3py0lXp/87d0nYkoDdzCqpiTJMa6la2JTs0YdlZVtGubKlLgKWXM9ob6lwS5aJDWp4Fe
+	 vyRIOCqoy7td7v73hAwXwFxLTCGzpGtgLj6BGcMwLXc9HN7/mMg3tEmICSf4v4t1Ddsqg
+	 z11bXt/EaXqvdHWQAHInz1W3va9Pz1ZvmptYM9ehxQaISdwJf7lcP3L1FDkqzid3z/D4G
+	 CJj4+BQZ4DBczDI10zDB6SN+OrKQtcqq1j1tEyYjTTyRz/4B1XJntbNu52AY7Sy38AwYt
+	 mcCvQu3GK/46lT7tm8zctxF8IoWuWUOA+lmVVzT3LfR+EIjO+d8fAe0cekC58v3ye/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=monom.org;
-	spf=pass smtp.mailfrom=monom.org;
-	dkim=pass header.d=monom.org header.i=@monom.org header.a=ed25519-sha256 header.s=v1-ed25519-20260726 header.b=DrUtACnC;
-	dkim=pass header.d=monom.org header.i=@monom.org header.a=rsa-sha256 header.s=v1-rsa-20260726 header.b=By2EJDDo;
-	arc=none smtp.remote-ip=49.12.199.46
-Received: from mail.nearlyone.de (mail.nearlyone.de [49.12.199.46])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Y4GIOzDZ;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E666606A31D;
-	Sun, 13 Dec 2026 18:06:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E666606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=monom.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=monom.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56589606A32D
+	for <linux-rt-users@vger.kernel.org>; Mon, 14 Dec 2026 18:09:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56589606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=monom.org header.i=@monom.org header.a=ed25519-sha256 header.s=v1-ed25519-20260726 header.b=DrUtACnC;
-	dkim=pass (2048-bit key, unprotected) header.d=monom.org header.i=@monom.org header.a=rsa-sha256 header.s=v1-rsa-20260726 header.b=By2EJDDo
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20260726; d=monom.org; c=relaxed/relaxed; r=y;
-	h=Message-ID:Subject:To:From:Date; t=1797185181; bh=EBz3NFV58wzZPpuTlnuVMt4
-	TeB3hhup9CIwd2C8t7DI=; b=DrUtACnCEhbUhNCzEO/wYBb+fl2yQrrNU7981/26A2zg0myTDJ
-	AsQ4zQP3EIh7utvlyS856NpK5Dg+pCEXHDCw==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20260726; d=monom.org; c=relaxed/relaxed; r=y;
-	h=Message-ID:Subject:To:From:Date; t=1797185181; bh=EBz3NFV58wzZPpuTlnuVMt4
-	TeB3hhup9CIwd2C8t7DI=; b=By2EJDDo/0Q64+TWWmue4bNd5WX6brdl6vXZwgLxicspQRKVBv
-	CU00lil4F/nUY3X/p4PIjik00dMsbMY8UTAaa8EQbt9QJxLULDGvICa7+Y5AflRlPjnzcRISipX
-	oWRv/6YXz78Bs48F57UUn/KdUsl9fXj1m9eZqqzx1HyfmuiymRSnORiNHjywGCZ92ZKd+1/z8Gr
-	oYW51aWKO+slgMZ/VSc/jTql7MPE6oKKXFnbgQSMXGCYdr2Bn3wW5lmloCJ4DKsQhRtwEmnsrW+
-	0KTT0SbjX/yOgKim5sJrQogOrNBH/HXrIgp8Swkki4EklRBnWVxBzKF4tdX9z1Udjsg==;
-Date: Sun, 13 Dec 2026 19:06:21 +0100
-From: Daniel Wagner <wagi@monom.org>
-To: LKML <linux-kernel@vger.kernel.org>, linux-rt-users@vger.kernel.org, 
-	stable-rt@vger.kernel.org, Steven Rostedt <rostedt@goodmis.org>, 
-	Thomas Gleixner <tglx@linutronix.de>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <williams@redhat.com>
-Subject: [ANNOUNCE] 6.12.121-rt26
-Message-ID: <88399b6a-af4f-480f-8ba3-23a833332b9a@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Y4GIOzDZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797271758;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type;
+	bh=Q+xaXgSjKFYh8dWXvXqsfKzPdVmiXME6spVoHn+Pk0Q=;
+	b=Y4GIOzDZTNQdZszTq9HU/7IZ5Y/b8/vXNy6BOxhh2X9Ffc5xV1hspQjLFSds7RMRYRCHzJ
+	FMsLXUv9Tgd89apfo/dXleY/ITwK2d98qa98Hm4WRxa+GAfN7zlTKuwhSllg6W3QcmmxW9
+	xpbwqmxnRGsbFeRsH04jgNBm5pZqeiI=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-617-toouxiE0O3qKIGxS2S3EZw-1; Mon,
+ 14 Dec 2026 18:09:14 +0000
+X-MC-Unique: toouxiE0O3qKIGxS2S3EZw-1
+X-Mimecast-MFC-AGG-ID: toouxiE0O3qKIGxS2S3EZw_1797271752
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 76F1618004D2;
+	Mon, 14 Dec 2026 18:09:11 +0000 (UTC)
+Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 36C7330002D6;
+	Mon, 14 Dec 2026 18:09:09 +0000 (UTC)
+Date: Mon, 14 Dec 2026 15:09:08 -0300
+From: "Luis Claudio R. Goncalves" <lgoncalv@redhat.com>
+To: LKML <linux-kernel@vger.kernel.org>,
+	linux-rt-users <linux-rt-users@vger.kernel.org>,
+	stable-rt <stable-rt@vger.kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	Carsten Emde <C.Emde@osadl.org>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Daniel Wagner <daniel.wagner@suse.com>,
+	Clark Williams <williams@redhat.com>,
+	Mark Gross <markgross@kernel.org>, Pavel Machek <pavel@denx.de>,
+	Jeff Brady <jeffreyjbrady@gmail.com>,
+	Jan Kiszka <jan.kiszka@siemens.com>,
+	Luis Goncalves <lgoncalv@redhat.com>
+Subject: [ANNOUNCE] 5.10.276-rt172
+Message-ID: <ayAwxONcaohrXucM@redhat.com>
 X-Mailing-List: linux-rt-users@vger.kernel.org
 List-Id: <linux-rt-users.vger.kernel.org>
 List-Post: <mailto:linux-rt-users@vger.kernel.org>
@@ -64,56 +86,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
 Hello RT-list!
 
-I'm pleased to announce the 6.12.121-rt26 stable release.
+I'm pleased to announce the 5.10.276-rt172 stable release.
 
-Changes since 6.12.119-rt25:
-
-  - none
-
-The delta patch against 6.12.119-rt25 is appended below.
+This release is just an update to the new stable 5.10.276 version and
+no RT-specific changes have been made.
 
 You can get this release via the git tree at:
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/rt/linux-stable-rt.git v6.12.121-rt26
+  git://git.kernel.org/pub/scm/linux/kernel/git/rt/linux-stable-rt.git
 
-  branch: v6.12-rt
+  branch: v5.10-rt
+  Head SHA1: 64d7a2edab0e232661d9941db3f16aa3f49cae63
 
-Or to build 6.12.121-rt26 directly, the following patches should be applied:
+Or to build 5.10.276-rt172 directly, the following patches should be applied:
 
-  https://www.kernel.org/pub/linux/kernel/v6.x/linux-6.12.tar.xz
+  https://www.kernel.org/pub/linux/kernel/v5.x/linux-5.10.tar.xz
 
-  https://www.kernel.org/pub/linux/kernel/v6.x/patch-6.12.121.xz
+  https://www.kernel.org/pub/linux/kernel/v5.x/patch-5.10.276.xz
 
-  https://www.kernel.org/pub/linux/kernel/projects/rt/6.12/older/patch-6.12.121-rt26.patch.xz
+  https://www.kernel.org/pub/linux/kernel/projects/rt/5.10/older/patch-5.10.276-rt172.patch.xz
+
+This release has been tested under KernelCI as:
+
+  https://dashboard.kernelci.org/tree/stable-rt/v5.10-rt-next/v5.10.276-rt172-rc1
 
 Signing key fingerprint:
 
-  5BF6 7BC5 0826 72CA BB45  ACAE 587C 5ECA 5D0A 306C
+  9354 0649 9972 8D31 D464  D140 F394 A423 F8E6 7C26
 
 All keys used for the above files and repositories can be found on the
 following git repository:
 
-   https://git.kernel.org/pub/scm/docs/kernel/pgpkeys.git
+   git://git.kernel.org/pub/scm/docs/kernel/pgpkeys.git
 
 Enjoy!
-Daniel
+Luis
 
-Changes from v6.12.119-rt25:
----
-Daniel Wagner (2):
-      Merge tag 'v6.12.121' into v6.12-rt
-      v6.12.121-rt26
----
- localversion-rt | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
----
-diff --git a/localversion-rt b/localversion-rt
-index c5b71f9a229d..2e9afd4a0afd 100644
---- a/localversion-rt
-+++ b/localversion-rt
-@@ -1 +1 @@
---rt25
-+-rt26
