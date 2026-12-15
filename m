@@ -1,109 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797372377;
-	b=EnR6LWlfXTtnVxzPqRR1vSRDkH+rzA5NS5VoQpFbhc2LIMuokdbv+noVvAhyi/wg63Qy
-	 Xr/nXaSCUGgQubQhwRfhQNeA8wSeBbEZ/Jt2kyJ930DAtA7C8GFPHaNZeHEG4K9U8oacf
-	 yw37nsWdCS/G5KMC+IGVsMK5AyMDDpPuhEmtzbPrUfC5EXmNtYrAk0W2EMoMzWrc3LAG8
-	 I96BU4vtz57tx3JJfS8wIboTMHVif5l47y1hGDRB9crhFQhOJa57TE9Y+9V0wpqaVyYK2
-	 U3/+xYZWXhMTjeQHP5eNQrB9OP7EXzXAjEH+6G47EXbWpkBk27Z1JPuf1yC46yK6tkw==
+	t=1797372379;
+	b=o1FyTS2+y+oI8wKTgMhMcAeIkjozIkn3rSlI8Q6CLmc11+/4HADtQVki2zaaw3Ir5Zpe
+	 guCmBHqIRsHpbJ6aJyPxC+OUl5Edj+WaOpGBEqSW0zGt3cmKKt2ArlQ0SD+TzqVT1RtQV
+	 qO5N72vP90FGn38OujNJUt353zW7SejXQiGiiKWBGCLRTy2FZ5los0ipsjc4CxVkLtYtU
+	 aSyKSW6AEWDvYMiOHkN9Nsyp4NhToXLzu46EqxSulLjedRWwA9euKhLqH7a77iZ0Goaxa
+	 FrncL81dj8X0Iy2YT9ls/ogM83NgjLhy1wmjRNA6lJRW/H7K02oovGgbT0TIZGdSfQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797372377;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797372379;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=dsynXeZf6NC7Kt0jCxCdhQCThSLd1obwg+ZpJxizONo=;
-	b=XaCmF8h4eU49ToywM9HipRCrRW5Pczi/bVjRBrQtIvGjTfI2fwCpxuOHhcdPQ8fyG7Dm
-	 HOKEGff2iVPamUPBrRtQXycicHpiKSXfXYM2tFREsNrp48GtjzZJRzTvA0Soev5jCfsCV
-	 1QlV+9/L5sxIL25Ts5lADet/w2LE6byAdlJUr7qcXhq4obRpLVqctU7j17yiQKPxL8H+O
-	 J8ZrVPs7fUD7VN1TMjhApplLbFqF9kLFh54TdoVMC9p+2rloEVbjOyCnzm20THB+iaeZA
-	 4TDpgap/25vICO5PiZZvEKEmbhCSP49EEUtIcZWm/KjLqzYnGEofkOt6HzfvkYTuCkg==
+	bh=jhyNQPe0ghDqADHh62T585ldBgFzeqdgwT3puVMxDbc=;
+	b=C55uboKIGyJW6JAVlHCChCO2J6OGvBsXdFCiVfZifQTai+oeesp1izmKiRCzBnisrx+2
+	 wM35hxcvu2hfmMCrNI0CtPpoLqWf1NSnV8b644u8zNa1zibdBl+cElMLBO0FCnuw2Gr5D
+	 hyBPkwTPaazWEWEStAq6xc1h93dxG85hRPD9s0xH9BGBRFXGZMWJWDXcJk1JY0cDZ2+Fb
+	 E7QYNJ11Q1riDhT/JjTTysDNAZCOgv+CgNyeoZLDX89RhVmrIKOA4IlaW4sSCQF6OcZyK
+	 AiGvA/3CWmpVUTEqFEuGwa+V2azBAkGXyuYvnCF3Wz7wMdDoHpzFnZMqYy9zZE6PpiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=I4X3HUDR;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LTCOzbzc;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UzTuqSbr;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=iqBTNNIS;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D7F1606A324
-	for <linux-rt-users@vger.kernel.org>; Tue, 15 Dec 2026 22:06:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D7F1606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D89606A31D
+	for <linux-rt-users@vger.kernel.org>; Tue, 15 Dec 2026 22:06:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6D89606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=I4X3HUDR;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LTCOzbzc
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UzTuqSbr;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=iqBTNNIS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797372376;
+	s=mimecast20190719; t=1797372377;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=dsynXeZf6NC7Kt0jCxCdhQCThSLd1obwg+ZpJxizONo=;
-	b=I4X3HUDRLdm2p/VbZY7iJnbbLcpWsK78hQ45I//l4z4RQR9QZK+0N2NTmDd0rKiskdpJQC
-	ObHwtatIQCBbM3c/GH/3QPFJ096BLJXIudfwLTh4Q14XvBEKjjv7fhJ0Zrx/Oe2ArmYhzh
-	QOBbwN81SaZKzPaXq1LJNd7dal4KS2g=
+	bh=jhyNQPe0ghDqADHh62T585ldBgFzeqdgwT3puVMxDbc=;
+	b=UzTuqSbrYLzoEr8PrGbalNKeGGFmu5aa2uW5jN7OD6/dfzoCRNbwmhQ9uuAFyNmty3oU7A
+	rczAtPMAZULACaZwOg2dKqLVg3daWHXhQ2wqGQINP9c9x3f8AjFbqlohoNP3VRqe1Fvp6a
+	fG9kn4p7cmMPpx4Fd/HoGinp/cJ+jhg=
 Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
  [74.125.82.200]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-649-R7aN16I7Pu6obCTZF8bj6w-1; Tue, 15 Dec 2026 22:06:14 +0000
-X-MC-Unique: R7aN16I7Pu6obCTZF8bj6w-1
-X-Mimecast-MFC-AGG-ID: R7aN16I7Pu6obCTZF8bj6w_1797372373
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-383ec96a7deso1735705eec.1
-        for <linux-rt-users@vger.kernel.org>; Tue, 15 Dec 2026 14:06:13 -0800 (PST)
+ us-mta-538-a3FECAwNN8-PRPNjelSv7A-1; Tue, 15 Dec 2026 22:06:15 +0000
+X-MC-Unique: a3FECAwNN8-PRPNjelSv7A-1
+X-Mimecast-MFC-AGG-ID: a3FECAwNN8-PRPNjelSv7A_1797372374
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso1662037eec.1
+        for <linux-rt-users@vger.kernel.org>; Tue, 15 Dec 2026 14:06:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797372373; x=1797977173; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1797372374; x=1797977174; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dsynXeZf6NC7Kt0jCxCdhQCThSLd1obwg+ZpJxizONo=;
-        b=LTCOzbzc7+v8uhgwPkXGzuOlzvtngIOh2d9GfIghvzv3hn2UcdNDNhG/LvE7oousg0
-         C72z7NrLhUs2dvdF6uz5s5V3b1BKIN3M8cvWGWN0TUe5XjRgL+gHDgcaGN6p6QKesfRn
-         q1fra91F/G8oM4cvHJvxlBypptmuSwFldFV+mN3K6SvbWCIM4cgRuCADeebWJyA8yXaF
-         qYR3Z3ZRFbjrVXQVPsiZ/NCg6sg9aQl7g5fLrD/ehUyff386+PU9VxoMFqUp1pTO3nLJ
-         LK7IgR3ytRNdA5WakF59R/24P6Q8a2ghA1Tr80Xz2hSkQgnwi7RV+goD2BbHTHYRB3XU
-         D97Q==
+        bh=jhyNQPe0ghDqADHh62T585ldBgFzeqdgwT3puVMxDbc=;
+        b=iqBTNNIS0Svafv5jP70XIivkBaYrsPT+de+VqAQTI6aY2J4eZWGzbqrrUkc/FVYURJ
+         vdugL4T/HVZ5alp6KqfUPKSIgpCQaHAHgcOmuMCzKRpj+uqyXJwMd4HPp7gHKostL+un
+         SxniUBKSJvoOy3XGyTavFs/Yo/7jpJMvQyfnWYE2F8hcXgIzWuq+hTgYCsM7DaCGoU6x
+         qsPPJbbhSjH6exPM0fnuyja4Pihp8TmfBwxfom3SOm56dmnIYPCDMdTJpgY3apJ9rN/V
+         LFfd3SFQR8/FZo8X0qXyZ7rntC1D49LkRmpOe2xfG8dF2EMsD28DCaIkf1n9MXVuyZk3
+         4gUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797372373; x=1797977173;
+        d=1e100.net; s=20260707; t=1797372374; x=1797977174;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dsynXeZf6NC7Kt0jCxCdhQCThSLd1obwg+ZpJxizONo=;
-        b=0nc9iE/8QFV3Q+eag4vL6C8lHiZkVKvBj6xreTp9PotociyNMz6hQjb9HGxILjW05X
-         RiHC6R9Oaonjs6DpX4Jc98I2ZgXw29PX8IHlCcgldzpg5wawT8FuTgmKF/1DwyruDEAr
-         zHRLGztkVkDzNfkzqw1/IEBV6rtieHf6W7CHAxNxKa/wbONcbdCp5EMBkqTgz4qJKn7U
-         MghEmKWM1A0nPIcOz/O8Set2V/Tn8JTIr5lm5KYEZg/WZsY9JfObHqoP7NkLBbWeSjCi
-         YhYTp79qTE5Hc2ezVzzTZTbI17qLAoGON3M92AtMDJqfUAlzpUusQ0rVCk4kV/3AIoEm
-         NrIA==
-X-Gm-Message-State: AB4q+uF8iCXySIuYCyXUfGdO2yrpn/LEGgSDkSuyf4BzmP3ee19jbY1P
-	PnuNGFgw7PCxcHVxVCsZEFRo5KSasELvfyA+/thCVysspjOVz+w7vwK/IXc8r99xZ8N1aTlQMYC
-	i6m1xxCAlSzXPrjhaEfIhmbnwc3plRH4mNqKRcONNUsQOjOiVjtT38Qh92ecPn/3tkK7V
-X-Gm-Gg: AZFdTZcZHKJLT7F6Of8GPYCGmOttteAfnskwx3a/9ISXuG7r/o0qUhsGCLNXYblvRz+
-	gqO3uyPfpiTWi6QcBjm79pCFOqRVEr4KZ3/KPe2SVhgfU52rKz6hiXLiiROw3+8klixXAj9hlJj
-	xHXboTM5BtndWuI6kkw0+iwR0GgaiTJ+rk9pfSRdUJYuEbe3W6YnvzI3pURcDbZu7b3dzmilqnv
-	A3DfJ9XuxoY8P/vfvpJk7n21zfOgIful8M59ckCPSLQuH2JJBw/eoRNT7kHwOXKaBdmO2Y/lrVf
-	0cdbFIoFZsvOKKVKogPifUCXFw7vaB/oQ9qI1r3+BVcmLKHRKf8ChckGVK96tmM59q+CHVDdh2n
-	rvbj1rWde1JRRtT78qRx+pp1KTkuP43ySGmNikF79H150YV3V2XgwxLDm+5ssATtDHQL/ycWy7C
-	zPob5f6p5JpQ==
-X-Received: by 2002:a05:7300:324f:b0:383:600a:4577 with SMTP id 5a478bee46e88-38a543d9f34mr927436eec.23.1797372372865;
-        Tue, 15 Dec 2026 14:06:12 -0800 (PST)
-X-Received: by 2002:a05:7300:324f:b0:383:600a:4577 with SMTP id 5a478bee46e88-38a543d9f34mr927394eec.23.1797372372338;
-        Tue, 15 Dec 2026 14:06:12 -0800 (PST)
+        bh=jhyNQPe0ghDqADHh62T585ldBgFzeqdgwT3puVMxDbc=;
+        b=2spG8vvvw0u+74khy3OAgwiy+DRNZxC9UCODnopqzFpZYCbF1GfAQbTt2eHL2LN9xg
+         e0Yha6iI5Krqk3tuIIpx84UGh533wrJoUZ8phOdvbk04QQ/WeyCLuhTnrndvBAWI8WSE
+         MUNlK/ldZ3d5jya/9BicdkbfDKnhfrAkiz6WHwAXFZWyFwHGTTwm0zNBimimxJ/Lg5F+
+         RNrmrJsyXuxx0Qmi7iLvAq6kOlTSv6cUv/8O/IqPicuf8DckcFcdLYEgGkChfZpTsT7p
+         oU+BOJC5jKys+iD7wwtPjdstc4dM9d4Brm5DlY3UFrhANEz2xNcDqyOqTxjnMmVFTDNU
+         oKwQ==
+X-Gm-Message-State: AB4q+uGXQTnU0UICTZQvGqBnc1noroupGJH5iTH0W9RGHsWphCcda5U2
+	GSz5p6L+bJSH6b+2DO99CtjtBrRd2lS1WTk38lR1TKsMqV/t7+Elma4RKXxJ6OZNe8RPMSQqfSH
+	h2uqlk9b1d8aN+6vSyaJBuDwheJFb/5bhLumeKE6B8IFb/B7jEU7/k4naNLuFgXBFba95
+X-Gm-Gg: AZFdTZd+0qSLHZf3DkKWbLRPL5LlE5J+ubfFc3BZEhEMNrVfgTaatcWWM2XeclwncdA
+	Hw/KM8mCNmCfnS3bmw/fTIC460JAsjlU7YvcWbt5v9A+TVaci795aMdPgXMHApvrxntM7bvBj/z
+	7Y0n1nPcmq/B3kWsAw4PRAJ1T6oPIRQxyOZZuttC8X/zYVGyI1cqTO2abvAUfdxtogqOQCJ5MMD
+	nmXJ/OFepAxwwhItcElYhfojSFyJSlAlu/P5/OZSVmpNSTJni5chx0RZUxUHOjnoo9QyOlWvuFR
+	3aCpHjUiFmNy7589Wm3ct8cgpBXz6MlolYC5WgrX+EDI2E+5+SogBK0IUPjlUYR6OBql7BVSk4f
+	yFjfztkbufvSIE91k9bs1MfzCVVTjBHLKvsZuDxVJSPPfw7NGZXiv2thka2OwFUcGZ+XRsAzl80
+	w8bYCCZbQomA==
+X-Received: by 2002:a05:7300:7246:b0:36e:b3e6:ebe7 with SMTP id 5a478bee46e88-38a5431ebdbmr882994eec.26.1797372374113;
+        Tue, 15 Dec 2026 14:06:14 -0800 (PST)
+X-Received: by 2002:a05:7300:7246:b0:36e:b3e6:ebe7 with SMTP id 5a478bee46e88-38a5431ebdbmr882961eec.26.1797372373546;
+        Tue, 15 Dec 2026 14:06:13 -0800 (PST)
 Received: from luyang-thinkpadp1gen7.redhat.corp ([104.160.227.17])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a414b0710sm6907602eec.0.2026.12.15.14.06.11
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a414b0710sm6907602eec.0.2026.12.15.14.06.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 14:06:11 -0800 (PST)
+        Tue, 15 Dec 2026 14:06:13 -0800 (PST)
 From: Luke Yang <luyang@redhat.com>
 To: jkacur@redhat.com
 Cc: linux-rt-users@vger.kernel.org,
 	Luke Yang <luyang@redhat.com>
-Subject: [PATCH 5/8] python-linux-procfs: Add a make test target
-Date: Tue, 15 Dec 2026 17:06:01 -0500
-Message-ID: <20261215220604.1322180-6-luyang@redhat.com>
+Subject: [PATCH 6/8] python-linux-procfs: Support the Python 3.9 baseline
+Date: Tue, 15 Dec 2026 17:06:02 -0500
+Message-ID: <20261215220604.1322180-7-luyang@redhat.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215220604.1322180-1-luyang@redhat.com>
 References: <20261215220604.1322180-1-luyang@redhat.com>
@@ -118,29 +118,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a test target that runs python3 bitmasklist_test.py, so make test
-becomes the standard way to run the test suite.
+The library has to run on Python 3.9, the default on RHEL 9, but
+pyproject.toml declared requires-python = ">=3.10", making pip refuse
+to install on 3.9.
 
 Assisted-By: Claude <noreply@anthropic.com>
 Signed-off-by: Luke Yang <luyang@redhat.com>
 ---
- Makefile | 4 ++++
- 1 file changed, 4 insertions(+)
+ pyproject.toml | 3 ++-
+ setup.py       | 1 +
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/Makefile b/Makefile
-index a898501..afd501f 100644
---- a/Makefile
-+++ b/Makefile
-@@ -11,5 +11,9 @@ cleantags:
- pyclean:
- 	@find . -type f \( -name \*~ -o -name \*.pyc \) -delete
- 
-+.PHONY: test
-+test:
-+	python3 bitmasklist_test.py
-+
- clean: pyclean cleantags
- 	rm -rf build dist *.egg-info
+diff --git a/pyproject.toml b/pyproject.toml
+index 0fd6a02..9b41445 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -15,7 +15,7 @@ authors = [
+ maintainers = [
+     {name = "John Kacur", email = "jkacur@redhat.com"}
+ ]
+-requires-python = ">=3.10"
++requires-python = ">=3.9"
+ dependencies = []
+ classifiers = [
+     "Development Status :: 4 - Beta",
+@@ -23,6 +23,7 @@ classifiers = [
+     "License :: OSI Approved :: GNU General Public License v2 (GPLv2)",
+     "Operating System :: POSIX :: Linux",
+     "Programming Language :: Python :: 3",
++    "Programming Language :: Python :: 3.9",
+     "Programming Language :: Python :: 3.10",
+     "Programming Language :: Python :: 3.11",
+     "Programming Language :: Python :: 3.12",
+diff --git a/setup.py b/setup.py
+index 223c538..e60fb6a 100644
+--- a/setup.py
++++ b/setup.py
+@@ -32,6 +32,7 @@ Abstractions to extract information from the Linux kernel /proc files.
+     packages=find_packages(include=["procfs*"]),
+     scripts=["pflags"],
+     install_requires=[],
++    python_requires=">=3.9",
+     classifiers=[
+         "Development Status :: 4 - Beta",
+         "Intended Audience :: Developers",
 -- 
 2.56.1
 
