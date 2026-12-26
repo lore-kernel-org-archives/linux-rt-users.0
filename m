@@ -1,74 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.19.1.238
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798214873;
-	b=YWfTpWvTUoA3AuL9HJH0uryOznEx6VLki1gXhOmbEsiAgmxIaN1bfpX4PfHKi0gK4mrP
-	 sU0SOhYxHXnySxy4R+j5MfOOrcNaBSyD2mEwCV7XjOCsDdjg+oEEsjjviGf3GQ0flqTkE
-	 AYVEDPSppR/1KtjiwGBx0QGNCBWVAzgx9Z9sC6IvrOxD0U9EKf0rt/d09LbTHu55waNxB
-	 0VLwC980xzbOudmFD7ZHEZvpgXCVpPDvz4BaWsfAOQs2HNT8Na2SJYCX7SBlotoiBzS1h
-	 koRA1JynMAhjjeig90sOySNNA3e9zg//Dnct/d8cZWWWBLcHgN9vGhqw8O426hG6/CQ==
+	t=1798245467;
+	b=I7O601EWpnCCzYqXgxCcVyU0pPFiNAmS4F3/zCcsAa+ZUDq1jDh6/Md9ihr4xHErG4Wk
+	 409drDUML+SgO+zW/FgFW1I2AlmP9RinnhZkyIkp/XwVAQ1wQoFgFJHZ5leBAjsDxxEYn
+	 qGHxro0xek8CxGZCINO7IUt8YjpCMoSximQCeWqdLvyZuxk5GquvWnPfAKf89mQHx/jqh
+	 BfUkunflIa+7ngTY4OisQCB55ERzU1FF1h4Ruk5V59xVcz3FdURz3myvxS0/jLMCYyAnI
+	 4IZkjT+3qHn/gj0vHHXTov6KJnkVrx5QM9EdxORd8wFLD19vo9FvEez2RFJdj36GIGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798214873;
-	h=DMARC-Filter:Received:X-Spam-Status:X-Spam-Tests:Received:
-	 Received-SPF:Message-ID:Date:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-PPP-Vhost:
-	 X-Virus-Scanned:X-Virus-Status;
-	bh=wTybRKRoeVk4btxnzt09cXCgRM/HFQyklK37hOMqywc=;
-	b=z2ulIuk6ZXxYIA/+BZ5oV1xA9TixtP5lTU4Qd4QZG8OS6FbISA8spGKT+ykX3Hjpr8aM
-	 Sm9k/BnCOcTgxyzdqwVrCmfmPRt2/KQwiKWUq0eeYOt2crxPHKwxmBAe2bmT7FyBfB7HV
-	 dy8ddmofwQTMwjZPeJoNFinzgXH7t/HtZfkT0dWTZm1fDWw841meKH7oPPRUFcjo+oIRI
-	 6Y2uG6vyPyevFBNiXFDzOfUM4EyoajTVzglDd5giW0PCTwPIaYhQzy41NJkveIgqu9ljA
-	 0vO60smFcmGVZ4xjR7W8w4E8QQluB7QyalhBS/nR9I5GxCKKVvVT/z2pA4zK2ynq3Ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798245467;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Q7ykkCkk10mKb6Mu4XhIaLVCfgAKnuI9qa6OiJQ0les=;
+	b=hRDjQ8BM7OCAdleXzhYGJnYo6scRHxw2YbGnLEVTG5LN8QwI8XXN1uTkD87fxCaJ6S7m
+	 M6whEkQzURkY7dlxwg3D9Zgt8T20ZEmCJPKu4jnwga6v6q1s/0ZI1jyCWW8le1w8/ZztD
+	 C0+LHdQ7oq5ziHADdM4aNcDFZxfAfVvqXFzRRnDMkexhiIFGhcqh07Hypb0KshVN8MnTg
+	 uFUNbCF3aUZILl6M5gxjVdrY2Qvjxm3c8cf0THO/51mGjMLiuI1huyNbAo5GW7DsCFrnA
+	 omP4mh+i0DTaoVrB6hApdi+fuAIn0CTqwsfihb7zlVd9ZRf1HnennvqgNr04WkdbVWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=11110b.de;
-	spf=pass smtp.mailfrom=11110b.de;
-	arc=none smtp.remote-ip=84.19.1.238
-Received: from sm-r-010-dus.org-dns.com (sm-r-010-dus.org-dns.com [84.19.1.238])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eUt4ZHbI;
+	arc=none smtp.remote-ip=209.85.167.42
+Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9872606A321
-	for <linux-rt-users@vger.kernel.org>; Fri, 25 Dec 2026 16:07:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9872606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=11110b.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=11110b.de
-Received: from smarthost-dus.org-dns.com (localhost [127.0.0.1])
-	by smarthost-dus.org-dns.com (Postfix) with ESMTP id DFF57A4883
-	for <linux-rt-users@vger.kernel.org>; Fri, 25 Dec 2026 17:07:43 +0100 (CET)
-X-Spam-Tests: AWL=0.587,BAYES_40=-0.001,DMARC_NONE=0.1,
-	RCVD_IN_HOSTKARMA_BL=1.5,SPF_HELO_PASS=-0.001
-Received: from ha01s029.org-dns.com (ha01s029.org-dns.com [62.108.32.109])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits))
-	(No client certificate requested)
-	by smarthost-dus.org-dns.com (Postfix) with ESMTPS id A7D69A4878;
-	Fri, 25 Dec 2026 17:07:42 +0100 (CET)
-Authentication-Results: ha01s029.org-dns.com;
-        spf=pass (sender IP is 92.206.49.73) smtp.mailfrom=s@11110b.de smtp.helo=[10.0.0.30]
-Received-SPF: pass (ha01s029.org-dns.com: connection is authenticated)
-Message-ID: <0729fb71-dfca-424e-a0de-0355700c2962@11110b.de>
-Date: Fri, 25 Dec 2026 17:07:41 +0100
-Subject: Re: [REGRESSION] 6.1.191-rt71: boot hang on uniprocessor PREEMPT_RT
- after "rcu: Fix rcu_read_unlock() deadloop due to IRQ work"
-To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org,
- rcu@vger.kernel.org, linux-rt-users@vger.kernel.org
-Cc: regressions@lists.linux.dev, Joel Fernandes <joelagnelf@nvidia.com>,
- Frederic Weisbecker <frederic@kernel.org>,
- Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
- "Paul E. McKenney" <paulmck@kernel.org>, Boqun Feng <boqun.feng@gmail.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-References: <b2df3351-244a-4878-bfdc-ae1a1c1add8f@11110b.de>
- <2026-12-24-1-daily-reply-0001@kernel.org>
-Content-Language: de-DE
-From: =?UTF-8?Q?Sebastian_Drey=C3=9Fig?= <s@11110b.de>
-In-Reply-To: <2026-12-24-1-daily-reply-0001@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: 
- <179821486016.874407.5742003535865639913@ha01s029.org-dns.com>
-X-PPP-Vhost: 11110b.de
-X-Virus-Scanned: clamav-milter 1.4.6 at smarthost-dus
-X-Virus-Status: Clean
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA43606A31A
+	for <linux-rt-users@vger.kernel.org>; Sat, 26 Dec 2026 00:37:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FA43606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eUt4ZHbI
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c56e8381bbso3585287e87.1
+        for <linux-rt-users@vger.kernel.org>; Fri, 25 Dec 2026 16:37:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798245465; x=1798850265; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q7ykkCkk10mKb6Mu4XhIaLVCfgAKnuI9qa6OiJQ0les=;
+        b=eUt4ZHbIfD42ZTR4rzhUXdgm5FojIbFVTnLtmF+MlHZFwtUBrN3aZXYY4ykozrsxkd
+         Motax7e/uCkZK7hX749RWjsTdHjlelGvo7hulvWtC20eFpaORD5HTS6ykkjPAn73q1o7
+         aJWc7mVe18nMQOnTxuRiQ7Z3Ro6r7QI3y0ks3oxKj5L3YYegYpI0iPRia7Ff6yWyQV1w
+         Ygcc6M5zl3Ks2R7UeBJXomwBG8c1AzQaGQdGpRUAYFGHvHZczuKzIRpvEOq3nXgoAwXh
+         5AroH0xZ3ci7dZY8A0Rk8wsC4wshHlhLyvyiwB4r48W04ot13WkQPXIuTvW7zfLXLS5d
+         4EJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798245465; x=1798850265;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q7ykkCkk10mKb6Mu4XhIaLVCfgAKnuI9qa6OiJQ0les=;
+        b=2YQ99PLZdzYtLK4yau06NPnuenJpqaK8iO96LeeSoBXNerxwHSQMqs+muBO9++xn8g
+         5TgnJCxYr+wqZnFo2Co+fLTzQfBUyaG7qnq+deCXsLGJr1kFifVJgWGSJ/OP9ce6P1v2
+         nCvwpy8fuJ2lIxuCAomT7htEOngtfgGrV0uelsIzxLR4kQeo+M08w+danmu+JEiyNVgZ
+         BokufvgtpbrwH2Gp3NbnD7rAOrlFaIsbm3p1NvFWRDltIH1mbsDp8YPVNlqHd574Tiia
+         wSmgA+3un3GNgFkcSUlNQAwuT5uak/bncC/7LZ+LRhnfUXWmuAKNi59qCY9igyH/Vuov
+         npUw==
+X-Gm-Message-State: AB4q+uG+cUxYqK7nAaFL8hCQbbAMBV9Kx92+6UfQ+opl3Dj6i3e9VoTl
+	+eLkd6QjmgUZZjgcqRzGnIGP4MM/cYyZjbzRVSdD3bE7FcYR7bC/0llCsGsLAVt+edU=
+X-Gm-Gg: AZFdTZdGOc5gC/b+gtScwU+DTWhiXIkzBRUea4zeN9IN2okerBnGEp1pDPlo8b4rnZg
+	2ZM6P26/ISeq+5HDqm+UgYTQkU+jSI+V3YsO0XmWAMKZJyt/b/XnSs+Fmpf9nOUbXpKWs5/rh2I
+	i8saLCBngyIYftxYQT4HkPcvoMdzXz0DnIqvja0pKECydR/cOvR1R9M7ooH07N1geRQ80iA36rE
+	8Ft9Qgel20H7lo+TmJg5zJut1Eqk0Tnc/5NjZauLWnZQ5l5b2MCiMhKp5u+Pft9s/wO1w9oSKRY
+	8BvU5HNTrsP1Q/d1r1Ozmev3eRXTmxWXs+Cdp8daTMhotrVgMzwMD1zp6IDXYMlJ5w2qGnGA7OL
+	Vt20QrK9WORtrbJx+xF4aof1UaoxrEnd19yWsd1whw2cjVNmTo1058yNXrHnL48mRg/P+6b+vEV
+	9EEPQnCpAnd3CriQ+I2GwyNIyz2FXPJZ0QTK0v6M7ZyyMdbDQzcAr813AroAGqWxQHpfQ75qJcM
+	d4LIwJox0Z/+uO7gepXW9wGHadeh8h6XM21GWHFWlNob8uIXLbVEnLsFJ8F01kwEtmFHlPU4a26
+	2gNejLR0ejSFwPP+1dofoots2gy10VOTpt1uTAYWT9bbACumHRPy+MfrkIP/YNHMjKiVUqUmQgN
+	VP7oap2giakMfgrPWhDSpZCDboYQPIF1SDMFSTFCppFR+/G11s101GjBjY6qFxNsFDWOwQa7Ttd
+	7VEZY5g/jUqydcdFNa
+X-Received: by 2002:a05:6512:747:b0:5c5:e7b8:51b2 with SMTP id 2adb3069b0e04-5c5e7b8532amr70103e87.6.1798245465233;
+        Fri, 25 Dec 2026 16:37:45 -0800 (PST)
+Received: from localhost.localdomain ([176.8.6.197])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5d1c4aea6sm1022782e87.37.2026.12.25.16.37.44
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 25 Dec 2026 16:37:45 -0800 (PST)
+From: Yaroslav Hryhorenko <yarik13371337@gmail.com>
+To: John Kacur <jkacur@redhat.com>,
+	Clark Williams <williams@redhat.com>
+Cc: linux-rt-users@vger.kernel.org
+Subject: [PATCH 0/3] rt-tests: Fix loadavg handling and an anonymous mmap()
+Date: Sat, 26 Dec 2026 02:37:41 +0200
+Message-ID: <20261226003744.60649-1-yarik13371337@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-rt-users@vger.kernel.org
 List-Id: <linux-rt-users.vger.kernel.org>
 List-Post: <mailto:linux-rt-users@vger.kernel.org>
@@ -77,28 +93,54 @@ List-Subscribe: <mailto:linux-rt-users+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-rt-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rt-users+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 24, 2026, Sasha Levin wrote:
- > It is missing its follow-up, "rcu: Fix racy re-initialization of irq_work
- > causing hangs". Takuo Koguchi posted a 6.1 backport of it:
- >
- >  https://lore.kernel.org/stable/20261224022416.30554-1-takuo.koguchi.sw@hitachi.com/
- >
- > Queued for 6.1, thanks. Could you check that it fixes the hang on your
- > board?
+Hi John, Clark,
 
-Yes, it fixes it. 6.1.195-rt75 plus the queued backport (and without our
-revert) boots on the uniprocessor SAMA5D4 board: one boot from a test
-loader, then 10 reboots and 10 full system reboots in a row with the
-board's application running, no hang and no RCU warnings. Before, every
-boot of 6.1.191-rt71 .. 6.1.195-rt75 hung within 3 seconds.
+Here is a proper series on top of v2.11. Sorry for the late answer: your
+mail went to my spam folder.
 
-The same patch on our quad-core i.MX6 board (same 6.1.195-rt75 source,
-CONFIG_SMP=y) boots and runs normally as well (6 boots).
+These are three small fixes that came out of porting rt-tests to QNX
+8.0. They are not specific to QNX. In my first mail I wrote that nothing
+changes on Linux; that was wrong for pip_stress, where the fd changes on
+every platform. It is patch 1 here.
 
-Tested-by: Sebastian Dreyssig <s@11110b.de>
+Patches 2 and 3 fix an out-of-bounds write in cyclictest and signaltest
+when /proc/loadavg is missing or empty.
 
-Thanks to you, Frederic and Takuo for the quick help.
+Every patch builds with gcc 12.2 on x86-64 and arm64 without compiler
+warnings. AddressSanitizer reports the write in both programs before
+patches 2 and 3 and nothing after them, and the load average is then
+printed as "n/a".
 
-Sebastian
+I left out the QNX guards from November, because they need a
+compatibility layer that is not in your tree. Would you take QNX support
+with that layer in the tree, like bionic.h for Android, or should it stay
+out of tree?
+
+I wrote these patches with Claude Code, see the Assisted-by tags.
+
+The series is also here:
+  https://github.com/Fuze5k/rt-tests/tree/loadavg-fixes
+and the QNX port:
+  https://github.com/Fuze5k/rt-tests-qnx
+
+Thanks,
+Yaroslav
+
+Yaroslav Hryhorenko (3):
+  pip_stress: Pass -1 as the fd of the anonymous mapping
+  cyclictest: Handle a missing or empty /proc/loadavg
+  signaltest: Handle a missing or empty /proc/loadavg
+
+ src/cyclictest/cyclictest.c | 12 +++++++++---
+ src/pi_tests/pip_stress.c   |  2 +-
+ src/signaltest/signaltest.c | 12 +++++++++---
+ 3 files changed, 19 insertions(+), 7 deletions(-)
+
+
+base-commit: 62da2befac98f811af8e56f2b7992fb09faa33d6
+-- 
+2.54.0 (Apple Git-157)
 
