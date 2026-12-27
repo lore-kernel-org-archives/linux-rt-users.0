@@ -1,94 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798245469;
-	b=K/jjK83NNspAtL2970noqaBGAP3wjNq7aLMXCFSX5GyT7Ufxr/Sy+zUj92Fj7Vax4tIy
-	 PM7FnCWPmZrtvDaiaEkjUImB6k5ddXr+X6eoH5A6chy7XXVh775XkA58agJ6auTeCPtvI
-	 kxssnYlyy0V3H6pp15NeOQXYGTmMJunusKbO9BR0Cs4jw+9i4ohqkRE1D04asadlynWWO
-	 oyt8uJm0veo8H/MUNaEJEqClhIgL1keuGrJ+vQb1kkRu46bZiQ/cqGi31FbZKoUNGOcI5
-	 iAPfedT3v1CFjAEIl7QBWRNckK3M5TxYazUnCUTJNSSa7g7nB58oXnczuwVno9Zo2/Q==
+	t=1798346003;
+	b=ARwNNmhlHpPaHxZP9Vq7sIa8cr3S8F95w7oVoNu5/Rapuo9lBMbDO9n69MpHP3l/cQqZ
+	 0dv4wltEEh6spQWaLuvcH4y4ua7LTFYFoy3dGhU4y15ecm+M4Qbo8+/p44xZakJLs9oQa
+	 DZsUczDN9qCgTdc7TJNyhfoD+3VH/XjYg3F4iS1lCTGRwS5lJqKU7pipU+aM8KMIvtfKS
+	 85sLsn6jfmP3+Ldjw6gMhF679tDyRPjXwV6xbHmfFkafC8RPgpiAXoMPfvRFGNJkGYszR
+	 rkSqDltrrKBz40fLm5/BmykinTGgtMLBpkZ6fKUYAhI9ThIHlOp7f24+CkWzD2AT79g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798245469;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798346003;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=69OLjn4T8KDhOh7KOjMnsn3CF7DdZHilLBMXvM4Dl+w=;
-	b=URbXHqyUxA4InQkKIGq4BypacM1M0joZBSIq9bWcNVHcf0Hs9FjdFr9Lx5UCRPz39mBo
-	 TCm7nn3JeXors+zjaR6XEU4teHw9Np2Zg0clKey3ft9g6B6QG8cl2nA7NXIqH139dxa+a
-	 Dd8B7MVmxNDvAjrjBS/DUuP6z+U7qNLZt7gUxyT0ag3LBR9x4ZlvGbQxFTELhdQiRxrky
-	 Fu/yWO5jVDymTwR/eTYahZxUMQqjMTFjw69XYM+Lp8g1IPSQ909GhWySKrVHKQ2hFK+TY
-	 JvroLqqwRIQ3YEKmHY+LRcwIQcGEvmv4TfYD5K9difMU5JJyS+yof2IdF8LLFbTvlWA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=yePxMKfr5oTZ3jt1wnl/ARWAUNAduMFioaRssdmz6tU=;
+	b=wnsGpNCGxMKJJvfjjfIPb6j2iAn78L037csqpkSQulqzGn3qOgRsRho4B2dHPG2wrgL/
+	 IvkoMOHMQbSmuNkGdgVsCMWgXUJbJ09Rmr4ZWmxNiCjVShBZmgC+KBdqGn53CDpNcMXGq
+	 +YeKgwWv2SEYU4aj68YQzsBpfXgko+OzQ1LUxgF3DCFU1MEfPKwJTUxF/lnCXL6mIxo6A
+	 L7kqUTpExwmznDiR/pDB7jAmq9mDU/yq32RQHBwkRm4Tdtrfpl71280DCZF7/v6jPtBBU
+	 2zZPqP5a46/ZnGDSH8ubTr8ntob9NWdV1CLxpYTYwQl0mvqTUwsUo8+UMEetWnwpZfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZlmQ730R;
-	arc=none smtp.remote-ip=209.85.167.53
-Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rLDMQgGQ;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4AC1606A334
-	for <linux-rt-users@vger.kernel.org>; Sat, 26 Dec 2026 00:37:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4AC1606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0519606A31A
+	for <linux-rt-users@vger.kernel.org>; Sun, 27 Dec 2026 04:33:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0519606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZlmQ730R
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c5d07c20a7so1122242e87.1
-        for <linux-rt-users@vger.kernel.org>; Fri, 25 Dec 2026 16:37:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rLDMQgGQ
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so1988468b3a.2
+        for <linux-rt-users@vger.kernel.org>; Sat, 26 Dec 2026 20:33:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798245467; x=1798850267; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=69OLjn4T8KDhOh7KOjMnsn3CF7DdZHilLBMXvM4Dl+w=;
-        b=ZlmQ730RdIZfjor5uU5GyHbbtadFeP/94+svQIXCorzUF/pLhC3O/y6qRtEwk0suQJ
-         zQ0coWgcgco39ck4Lt/BipkgrpGfoJuubmqZg0BJ+bLayExfXOSrQIS5kZYlcPF55ADo
-         8F+cx1G8q2cXbDxQXg7Tw+lCLXCnOgO3wP7JcuFw28Grm5X0nfI54riXo7zscPah47Dg
-         XBQxkMjvOikdU1Pd7FHFzMtSA8BniiUMH47OZ8SkEJLvb7ZHOxRvjUltXDkAdbWPGj4a
-         wsizVwUvPaZXC04W30E3SYFftFHG7Zwe0ss/s25bfNw1GJbXBvIAGPU6nZBsl66tf7Hs
-         GtjQ==
+        d=gmail.com; s=20260707; t=1798346002; x=1798950802; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yePxMKfr5oTZ3jt1wnl/ARWAUNAduMFioaRssdmz6tU=;
+        b=rLDMQgGQ2xZvXdotqBwIHagiat5fvPp9ODhoKOgXPi7gzy40X6DW4bTr3b7pAiHNhg
+         0353SPdk+VXAkVBJaZy+Ubz41tXa5zZVb7V2OPKHO7ysxJxGQjgM7bJOPfZ4nWnk0Q3w
+         xDKQp16xBHgw4jTPILttyh5MBRkhNk82gWlYnPlDj4HsX32HaUg75AYsUBtPjtm9IZNf
+         KDTm6oo5XcRs45z+7kmsriSxbPH+Ap4xUMm9/xvqMA9iqpzxNIcL5CuwdjXa7OvFNW21
+         GqitQ6JZMl0bRlGt4x649Fjqve5vJb2Nb9OiNI0Icc70fxr/TFsBNzQK0TydtFGDobky
+         VtDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798245467; x=1798850267;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=69OLjn4T8KDhOh7KOjMnsn3CF7DdZHilLBMXvM4Dl+w=;
-        b=rCE5NdNOhVAMmCd8RL6f1dVLaSmbok13qJf8OTfhNwWLHF2Gwp7OiZys65R3DI4P22
-         xg/29z8zbGIz7iXV4jb5XRwYySUfnoHQwnZvHk5ioFVR5zc1+60aVwODSWujLkCoT9jX
-         CIyR3Q91dN0THhG2J/0R/bbjGC9FsbDn55sSEh96OmPJjfqYn1/0UPiYRhd1hZ8tEwJ+
-         b+FWs6BF3xxdZ5mjXO2JC/Q5vN5ZyXIjYOn0Ws1lMjpvfoR1yS9B7t2zLQUXPs8u1Ui5
-         ewZUTTTZ+FfnvxAY/k+3aULb/o7mX8LPWdIVVXpz47lxmaCYPNMMVF3WxNtZzLewyJ8O
-         FInQ==
-X-Gm-Message-State: AB4q+uGgUh51gljeMEVbz3pC1VjndeeyEO/f7c+qkvxSpPE6gcMAkLu/
-	Oi+VRR5Va28C+6fw89s2plHvm5uencD5/lwFSnHRZ3Bo9QtFV+eO6Fe2CNruAuTo8jM=
-X-Gm-Gg: AZFdTZfpGgFgpEAFTjpGsZibd6gMO9ID1Ve86IQMnWJ93reOG+RAvYS1bcmZh3pjN2p
-	pa7ZJtHhnIZrOnTPpf7cxKn7p+r0XP4xXprhzQDs3V/b1Yr73y8jXXmKVmfB6r/vm1m++m9jwnb
-	0kMwuStdNRWBJeAen8V+Ztz+2OLMEoSl72nYqOXLICyRu5sytc28rAXIiiDwuyuoJCD6d+A6m1R
-	AwpK2Z3UXK/4yNMQN2oQXvuDN72UjWVZ7aavZLAl1gI+HY2wCewc4Q/ZyvVZpghEa8mBzLcoGoO
-	LM8MKjT0wgsZpQD2YsAa0OS8gOJ7NguhnwQbXIj21egFgxc25+QMd4BJUAbDdsp3g+EaVzfZj7y
-	DwDwgC9s1N/vJX1akJxDOXdVNldD/QxTxL2xgQtHyTXzZg8mcWYujGj7cdVxrz/JqE2uhTmVVdH
-	tqd6cNhNilm9EFqaE94w9M9vNlNf66CLJHcUy16pIaa6XNl3Gxfji3VQN+NlATXkIuxj73tkiDq
-	/+U8pMF4kycWuYU0xnny2brWVuBe/VrD1YmsvcVVthFUvXZ7ySr8zXnv1Nt1Bhof8kohsS1LJEJ
-	/x+5jOCR8q4OjnZyLXWJ8FmBCPlBNd+Gg6Ze98KD4U2nBZfDK3DmbbzKTRlSWS2wgNf8pO3Mv4p
-	6Pw8SaPtAHE69bmAMQP9llG1q+kURtc8E/mBD1gH4RU/T0wBo+enoyUsUcgylXJvBSKLAKqJthm
-	/gSgCMQpCOhCQLr9mm
-X-Received: by 2002:a05:6512:3f14:b0:5c5:75e6:5029 with SMTP id 2adb3069b0e04-5c5a3d2fa9cmr3101419e87.48.1798245466806;
-        Fri, 25 Dec 2026 16:37:46 -0800 (PST)
-Received: from localhost.localdomain ([176.8.6.197])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5d1c4aea6sm1022782e87.37.2026.12.25.16.37.46
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 16:37:46 -0800 (PST)
-From: Yaroslav Hryhorenko <yarik13371337@gmail.com>
-To: John Kacur <jkacur@redhat.com>,
-	Clark Williams <williams@redhat.com>
-Cc: linux-rt-users@vger.kernel.org
-Subject: [PATCH 3/3] signaltest: Handle a missing or empty /proc/loadavg
-Date: Sat, 26 Dec 2026 02:37:44 +0200
-Message-ID: <20261226003744.60649-4-yarik13371337@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261226003744.60649-1-yarik13371337@gmail.com>
-References: <20261226003744.60649-1-yarik13371337@gmail.com>
+        d=1e100.net; s=20260707; t=1798346002; x=1798950802;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yePxMKfr5oTZ3jt1wnl/ARWAUNAduMFioaRssdmz6tU=;
+        b=FGbZfwg6hHe+W35Nqn5clfetf056x6F15XozBis+E33XiwiahfWtv/IcWN+P7kPYjA
+         /wd+kogXOyVkQExL7Cj1OiE8hWooQqgOD8R6tNpygUjNYGoVmPmFMHZuQkBJTWIOGqkM
+         RhSH5Bltt2Oq6zxmKZqX73MSDflO+8WMQSS9gwmdbekRyenac5av8EcplUF8TdMm5LLA
+         42uDnnjyrA1aE1nAiZtq8af14hYlsfvB5S/4SMyUuj9YtFTeiZ60egC0qlQwRHXdBJRD
+         95CFnTOckoQycgyC3IVaQ34mRbGBsYJXplutrjzRvW4JMh1q3I6xlWpbOhF5BHDdiWPG
+         3vSg==
+X-Forwarded-Encrypted: i=1; AL+hErFP6FUUPIpo8TgZo9+/PN9NeQ64STqifHJwxkO0vvqkybRihS5fog3YoOD1piDQxNKd3TnGbIomUQaHxeUjzA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3P8NBgm1Blk6jMwOG8HdBaYqIUqmWBSeEe5Iv5MWIKw1Ov9mN
+	7+9TdKkPyVZc1zZfrSMNcyYYet1BCxANryrErgxDgadKptVlqKKBozts
+X-Gm-Gg: AZFdTZeZ1iauti4Z3p1FpRk826w1yWOQek847ak/4ad+b+KoLqQfLyCPCQaE/DUw+HC
+	cJb5bkmlHkr4ltaAejyHIsv3lLlNUcg3vc263d6CHN/GcvI7WB0QrVvxTrBcJyNbCQhm1Geu2vH
+	jxdG9EFnS7dQo5PEbBZZwT9rPewoaaR8aNIFywwo2l4qZC/gZFFxql9XnA80mpIk2yu155VIwdW
+	iX7W4rOnqTUJboSlxQXIpZw2nO+QiFASIhZuzPYxLelRUkWZXLU4VcjY8DcFHyZPiTqpH8MvgFF
+	0/5MB+HccygPNAdBewOjht3wDTa8OSTCCUhxNcrqmMiRU40s/g/S73Ex5663VXGWiOjyyOXMVlV
+	xFzMlPRSDWP7igus9QbvEj0POo6PHf8fyfiYKcSq8fW0ymMFh2mglcYBdNEb8zPXDOWhikNNabR
+	EEQIMeq8uUWqvpTuh4iP5+8Um2Keu6SGYedaj9nMF3dXBWQysW6RJuAoXyans1JDg5y4sxEgXb6
+	/rFqAvhX/LzSz2SmhBm2zLN9EOmaWfLq357rfJ2u0WZRV8iD+WiJFS0dPXHtpXEsyO5uz2KdNqx
+	MXqf22HY3HJvIP0qSnkWpOjs4qSjj7rTiK7OtChbmovzusZzGCIZJbjy2uMP8oQ=
+X-Received: by 2002:a17:90b:4b89:b0:3b9:6402:1e5d with SMTP id 98e67ed59e1d1-3bbbb49da5fmr14259066a91.34.1798346001996;
+        Sat, 26 Dec 2026 20:33:21 -0800 (PST)
+Received: from [127.0.1.1] ([116.231.106.91])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98db38120sm24958702a91.3.2026.12.26.20.33.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 20:33:21 -0800 (PST)
+From: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>, Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Martin King <martin3kx@gmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>, David Fisk <lord.xidious@gmail.com>, regressions@lists.linux.dev, linux-kernel@vger.kernel.org, linux-rt-users@vger.kernel.org
+Subject: [PATCH v2] sched/rt: push a queued task when its priority is boosted
+Date: Sun, 27 Dec 2026 12:28:48 +0800
+Message-ID: <1798345728.74227.127490358758355@gmail.com>
+In-Reply-To: <CAJiLh+0QvskU67x2y8mpryq1XHg+f68o=ofynyX_0+bb=myA5w@mail.gmail.com>
+References: <CAEB5A_91hob8ddOhW=PrO1=O7GrFmSxY3r1-_Ard6x8KHHuJGA@mail.gmail.com> <20260814183652.611e7ecf@gandalf.local.home> <6db9c47f-a1f8-49dd-9e80-f9014d75f9e8@leemhuis.info> <20260903092037.5b739980@gandalf.local.home> <20261015061915.126442-1-chaosheng.qu.linux@gmail.com> <20261015084615.05957ae3@gandalf.local.home> <179526068763.97100.12205093734161349836@gmail.com> <20261124120829.53F8ppqc@linutronix.de> <1795844918.22303.56574936672463@163.com> <CAJiLh+0QvskU67x2y8mpryq1XHg+f68o=ofynyX_0+bb=myA5w@mail.gmail.com>
 X-Mailing-List: linux-rt-users@vger.kernel.org
 List-Id: <linux-rt-users.vger.kernel.org>
 List-Post: <mailto:linux-rt-users@vger.kernel.org>
@@ -98,44 +96,59 @@ List-Unsubscribe: <mailto:linux-rt-users+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-rt-users+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-signaltest has the same unchecked open() and read() of /proc/loadavg as
-cyclictest, and the same write to lavg[-2] or lavg[-1] when the file is
-missing or empty.
+A PI boost can make a queued task the highest-priority RT task while it
+still cannot run on its own rq. prio_changed_rt() only calls resched_curr()
+in that case, so the task waits for the current task to schedule out.
 
-Print "n/a" as the load average in both cases.
+The pull side may not rescue it: pull_rt_task() only picks a task whose
+affinity includes the pulling CPU. With RT_PUSH_IPI off, a task whose mask
+excludes the idle CPUs can wait behind the hog.
 
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Yaroslav Hryhorenko <yarik13371337@gmail.com>
+Queue a push when the priority of a queued, non-current RT task goes up.
+Refresh its pushable entry first, since it still carries the priority from
+enqueue time. push_rt_task() then decides whether a target exists.
+
+Tested-by: David Fisk <lord.xidious@gmail.com>
+Signed-off-by: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
 ---
- src/signaltest/signaltest.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+v2:
+- re-add the pushable entry at the new priority before queuing the push; the
+  stale priority could make pick_next_pushable_task() return another task and
+  kept highest_prio.next from showing the boosted task (Sebastian)
+- queue the push only when the boosted task still cannot run locally
+- add David's Tested-by for the November 28 version
 
-diff --git a/src/signaltest/signaltest.c b/src/signaltest/signaltest.c
-index d8cda97..9246339 100644
---- a/src/signaltest/signaltest.c
-+++ b/src/signaltest/signaltest.c
-@@ -520,10 +520,16 @@ int main(int argc, char **argv)
- 		int fd, len, allstopped = 0;
- 
- 		if (!verbose && !quiet) {
-+			len = 0;
- 			fd = open("/proc/loadavg", O_RDONLY, 0666);
--			len = read(fd, &lavg, 255);
--			close(fd);
--			lavg[len-1] = 0x0;
-+			if (fd >= 0) {
-+				len = read(fd, &lavg, 255);
-+				close(fd);
-+			}
-+			if (len > 0)
-+				lavg[len-1] = 0x0;
-+			else
-+				strcpy(lavg, "n/a");
- 			printf("%s          \n\n", lavg);
- 		}
+ kernel/sched/rt.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
+index 81a71aa5f094..c61cf34544e9 100644
+--- a/kernel/sched/rt.c
++++ b/kernel/sched/rt.c
+@@ -2510,8 +2510,18 @@ prio_changed_rt(struct rq *rq, struct task_struct *p, u64 oldprio)
+ 		 * greater than the current running task
+ 		 * then reschedule.
+ 		 */
+-		if (p->prio < rq->donor->prio)
++		if (p->prio < rq->donor->prio) {
+ 			resched_curr(rq);
++		} else if (oldprio > p->prio && p->nr_cpus_allowed > 1) {
++			/*
++			 * The task's priority increased, but it still
++			 * cannot run here. It may be able to run on
++			 * another CPU now, so refresh its pushable
++			 * entry and ask for a push.
++			 */
++			enqueue_pushable_task(rq, p);
++			rt_queue_push_tasks(rq);
++		}
+ 	}
+ }
  
 -- 
-2.54.0 (Apple Git-157)
+2.43.0
+
 
